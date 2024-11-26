@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sevärdheter i Rom</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        /* General Styling */
+        :root {
+            --charcoal: #1a1a1d;
+            --dark-burgundy: #4a1942;
+            --accent-gold: #c3a343;
+            --soft-gray: #8b8b8f;
+            --off-white: #f2f2f2;
+        }
+
+        /* Copy all CSS from index.html lines 17-376 */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(rgba(26, 26, 29, 0.95), rgba(74, 25, 66, 0.90)),
+                        url('background.jpg') no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+            line-height: 1.6;
+            color: var(--off-white);
+            overflow-x: hidden;
+        }
+
+        /* Navigation Bar */
+        nav {
+            background: rgba(26, 26, 29, 0.98);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            padding: 30px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .nav-scrolled {
+            background: rgba(26, 26, 29, 0.95);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        nav a {
+            color: var(--accent-gold);
+            text-decoration: none;
+            font-size: 20px;
+            margin: 0 35px;
+            position: relative;
+            transition: all 0.3s ease;
+            font-family: 'Playfair Display', serif;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 12px 24px;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-gold);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #ffffff;
+            text-shadow: 0 0 10px rgba(195, 163, 67, 0.5);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Responsive nav */
+        @media (max-width: 768px) {
+            nav a {
+                font-size: 16px;
+                margin: 0 15px;
+                padding: 8px 16px;
+            }
+        }
+
+        .feature-box {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            will-change: transform, opacity;
+            padding: 40px;
+            background: rgba(26, 26, 29, 0.7);
+            border: 1px solid rgba(195, 163, 67, 0.2);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .feature-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .feature-box h2 {
+            font-size: 42px;
+            color: var(--accent-gold);
+            margin-bottom: 20px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .feature-box .subtitle {
+            font-size: 20px;
+            color: #ffffff;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .feature-box p {
+            color: var(--soft-gray);
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .feature-image {
+            width: 100%;
+            height: 400px;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .feature-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .feature-image:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Add this class for the scroll animation */
+        .feature-box.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .feature-box {
+                grid-template-columns: 1fr;
+            }
+            
+            .feature-image {
+                height: 300px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .feature-box {
+                flex-direction: column;
+                text-align: center;
+                padding: 30px;
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 120px 20px;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .hero h1 {
+            font-size: 86px;
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            background: linear-gradient(135deg, var(--accent-gold), #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(195, 163, 67, 0.2);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease forwards 0.3s;
+        }
+
+        .hero img {
+            max-width: 1200px;
+            width: 90%;
+            height: auto;
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            transition: transform 0.5s ease;
+        }
+
+        .hero img:hover {
+            transform: scale(1.02);
+            box-shadow: 0 25px 50px rgba(125, 95, 155, 0.4);
+        }
+
+        /* Add this for the animation */
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav>
+        <a href="index.html">Hem</a>
+        <a href="mat.html">Mat och dryck</a>
+        <a href="Sevärdigheter.html">Sevärdheter</a>
+        <a href="Rom.html">Om Rom</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <h1>Sevärdheter i Rom</h1>
+    </div>
+
+    <!-- Features Section -->
+    <div class="features">
+        <div class="feature-box">
+            <div class="feature-content">
+                <h2>Colosseum</h2>
+                <div class="subtitle">Antikens mäktiga amfiteater</div>
+                <p>Upptäck världens största amfiteater, byggd 70-80 e.Kr. Ett arkitektoniskt mästerverk som kunde rymma upp till 50,000 åskådare.</p>
+            </div>
+            <div class="feature-image">
+                <img src="colosseum.jpg" alt="Insidan av Colosseum">
+            </div>
+        </div>
+
+        <div class="feature-box">
+            <div class="feature-content">
+                <h2>Vatikanstaten</h2>
+                <div class="subtitle">Världens minsta självständiga stat</div>
+                <p>Besök Peterskyrkan, Sixtinska kapellet och Vatikanmuseerna. Upplev några av världens mest betydelsefulla konstskatter.</p>
+            </div>
+            <div class="feature-image">
+                <img src="vatican.jpg" alt="Peterskyrkans kupol">
+            </div>
+        </div>
+
+        <div class="feature-box">
+            <div class="feature-content">
+                <h2>Pantheon</h2>
+                <div class="subtitle">Antikens arkitektoniska under</div>
+                <p>Utforska detta perfekt bevarade tempel från 100-talet e.Kr, känt för sin imponerande kupol och oculus.</p>
+            </div>
+            <div class="feature-image">
+                <img src="pantheon.jpg" alt="Pantheons interiör">
+            </div>
+        </div>
+
+        <div class="feature-box">
+            <div class="feature-content">
+                <h2>Forum Romanum</h2>
+                <div class="subtitle">Antika Roms centrum</div>
+                <p>Vandra genom ruinerna av det som en gång var hjärtat av det romerska imperiet. Upptäck antika tempel, byggnader och triumfbågar.</p>
+            </div>
+            <div class="feature-image">
+                <img src="forum.jpg" alt="Forum Romanum">
+            </div>
+        </div>
+
+        <div class="feature-box">
+            <div class="feature-content">
+                <h2>Fontana di Trevi</h2>
+                <div class="subtitle">Roms mest berömda fontän</div>
+                <p>Kasta ett mynt i den berömda fontänen och önska dig tillbaka till Rom. En mästerlig barockfontän från 1700-talet.</p>
+            </div>
+            <div class="feature-image">
+                <img src="fontana.jpg" alt="Fontana di Trevi">
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        © 2024 Sevärdheter i Rom. Designad med <a href="#">kärlek</a>.
+    </footer>
+
+    <!-- Use the same script section from index.html -->
+    <script>
+        // Scroll animation for feature boxes
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add('visible');
+                    }, 100);
+                }
+            });
+        }, {
+            threshold: 0.15,
+            rootMargin: '50px'
+        });
+
+        // Initialize observers for all feature boxes
+        document.querySelectorAll('.feature-box').forEach(box => {
+            observer.observe(box);
+        });
+
+        // Smoother parallax effect
+        document.addEventListener('mousemove', (e) => {
+            const hero = document.querySelector('.hero');
+            if (hero) {
+                const mouseX = e.clientX / window.innerWidth;
+                const mouseY = e.clientY / window.innerHeight;
+                
+                requestAnimationFrame(() => {
+                    hero.style.transform = `translate(${mouseX * 15}px, ${mouseY * 15}px)`;
+                });
+            }
+        });
+    </script>
+</body>
+</html>

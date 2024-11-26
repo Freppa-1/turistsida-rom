@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mat och Dryck i Rom</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        /* General Styling */
+        :root {
+            --charcoal: #1a1a1d;
+            --dark-burgundy: #4a1942;
+            --accent-gold: #c3a343;
+            --soft-gray: #8b8b8f;
+            --off-white: #f2f2f2;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(rgba(26, 26, 29, 0.95), rgba(74, 25, 66, 0.90)),
+                        url('background.jpg') no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+            line-height: 1.6;
+            color: var(--off-white);
+            overflow-x: hidden;
+        }
+
+        /* Navigation Bar */
+        nav {
+            background: rgba(26, 26, 29, 0.98);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            padding: 30px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--accent-gold);
+            text-decoration: none;
+            font-size: 20px;
+            margin: 0 35px;
+            position: relative;
+            transition: all 0.3s ease;
+            font-family: 'Playfair Display', serif;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 12px 24px;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-gold);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #ffffff;
+            text-shadow: 0 0 10px rgba(195, 163, 67, 0.5);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 60px;
+            padding: 120px 20px;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .hero h1 {
+            font-size: 86px;
+            margin-bottom: 40px;
+            background: linear-gradient(135deg, var(--accent-gold), #ffffff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(195, 163, 67, 0.2);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease forwards 0.3s;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .hero img {
+            max-width: 1200px;
+            width: 90%;
+            height: auto;
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            transition: transform 0.5s ease;
+        }
+
+        .hero img:hover {
+            transform: scale(1.02);
+            box-shadow: 0 25px 50px rgba(125, 95, 155, 0.4);
+        }
+
+        /* Features Section */
+        .features {
+            position: relative;
+            padding: 120px 40px;
+            background: var(--charcoal);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .feature-box {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            padding: 40px;
+            background: rgba(26, 26, 29, 0.7);
+            border: 1px solid rgba(195, 163, 67, 0.2);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .feature-box.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .feature-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .feature-box h2 {
+            font-size: 42px;
+            color: var(--accent-gold);
+            margin-bottom: 20px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .feature-box .subtitle {
+            font-size: 20px;
+            color: #ffffff;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .feature-box p {
+            color: var(--soft-gray);
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .feature-image {
+            width: 100%;
+            height: 400px;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .feature-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .feature-image:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(90deg, rgba(88, 69, 123, 0.95), rgba(125, 95, 155, 0.95));
+            backdrop-filter: blur(8px);
+            color: #f4eeff;
+            text-align: center;
+            padding: 35px 10px;
+            margin-top: 80px;
+        }
+
+        footer a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .feature-box {
+                grid-template-columns: 1fr;
+            }
+            
+            .feature-image {
+                height: 300px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 48px;
+            }
+
+            nav a {
+                font-size: 16px;
+                margin: 0 15px;
+            }
+
+            .feature-box {
+                padding: 30px;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav>
+        <a href="index.html">Hem</a>
+        <a href="mat.html">Mat och dryck</a>
+        <a href="Sevärdigheter.html">Sevärdheter</a>
+        <a href="Rom.html">Om Rom</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <h1>Mat och Dryck i Rom</h1>
+        <img src="pictureFood.jpg" alt="Italiensk mat i Rom">
+    </div>
+
+    <!-- Features Section -->
+    <div class="features">
+        <div class="feature-box">
+            <div class="feature-content">
+                <h2>Pasta & Pizza</h2>
+                <div class="subtitle">Traditionella romerska rätter</div>
+                <p>Upptäck äkta carbonara, cacio e pepe, och romersk pizza al taglio. Varje region har sina egna specialiteter.</p>
+            </div>
+            <div class="feature-image">
+                <img src="pizza.jpg" alt="Romersk pasta">
+            </div>
+        </div>
+
+        <div class="feature-box">
+            <div class="feature-content">
+                <h2>Vinkultur</h2>
+                <div class="subtitle">Lokala viner och vingårdar</div>
+                <p>Utforska regionens vinkultur med lokala druvor och traditionella vinproduktionsmetoder.</p>
+            </div>
+            <div class="feature-image">
+                <img src="wine.jpg" alt="Italienska viner">
+            </div>
+        </div>
+
+        <div class="feature-box">
+            <div class="feature-content">
+                <h2>Gelato & Desserter</h2>
+                <div class="subtitle">Söta avslutningar</div>
+                <p>Prova handgjord gelato och traditionella italienska desserter som tiramisu och cannoli.</p>
+            </div>
+            <div class="feature-image">
+                <img src="gelato.jpg" alt="Italiensk glass">
+            </div>
+        </div>
+
+        <div class="feature-box">
+            <div class="feature-content">
+                <h2>Antipasti</h2>
+                <div class="subtitle">Romerska förrätter</div>
+                <p>Traditionella romerska antipasti inkluderar:</p>
+                <ul style="color: var(--soft-gray); margin-left: 20px;">
+                    <li>Supplì - Friterade risbollar med mozzarella</li>
+                    <li>Bruschetta al pomodoro - Rostat bröd med tomater</li>
+                    <li>Prosciutto e melone - Lufttorkad skinka med melon</li>
+                    <li>Carciofi alla romana - Romerska kronärtskockor</li>
+                </ul>
+            </div>
+            <div class="feature-image">
+                <img src="antipasti.jpg" alt="Romerska antipasti">
+            </div>
+        </div>
+
+        <div class="feature-box">
+            <div class="feature-content">
+                <h2>Pasta alla Romana</h2>
+                <div class="subtitle">Äkta romerska pastarätter</div>
+                <p>Roms mest kända pastarätter:</p>
+                <ul style="color: var(--soft-gray); margin-left: 20px;">
+                    <li>Carbonara - Med guanciale, ägg och pecorino</li>
+                    <li>Cacio e Pepe - Pecorino romano och svartpeppar</li>
+                    <li>Amatriciana - Tomatsås med guanciale</li>
+                    <li>Gricia - Den "vita carbonaran" utan ägg</li>
+                </ul>
+            </div>
+            <div class="feature-image">
+                <img src="carbonara.jpg" alt="Romersk pasta">
+            </div>
+        </div>
+
+        <div class="feature-box">
+            <div class="feature-content">
+                <h2>Restaurangtips</h2>
+                <div class="subtitle">Var ska man äta?</div>
+                <p>Rekommenderade områden och restauranger:</p>
+                <ul style="color: var(--soft-gray); margin-left: 20px;">
+                    <li>Trastevere - Mysiga trattorias och vinbarer</li>
+                    <li>Testaccio - Roms matdistrikt med autentiska restauranger</li>
+                    <li>Monti - Trendiga restauranger och vinbarer</li>
+                </ul>
+                <p>Tips för restaurangbesök:</p>
+                <ul style="color: var(--soft-gray); margin-left: 20px;">
+                    <li>Boka bord i förväg, särskilt på kvällar</li>
+                    <li>Lunch serveras 12:30-14:30</li>
+                    <li>Middag börjar vanligtvis efter 19:30</li>
+                </ul>
+            </div>
+            <div class="feature-image">
+                <img src="restaurant.jpg" alt="Romersk restaurang">
+            </div>
+        </div>
+
+        <div class="feature-box">
+            <div class="feature-content">
+                <h2>Street Food</h2>
+                <div class="subtitle">Mat på språng</div>
+                <p>Populär gatmat i Rom:</p>
+                <ul style="color: var(--soft-gray); margin-left: 20px;">
+                    <li>Pizza al taglio - Pizza i bitar, säljs efter vikt</li>
+                    <li>Trapizzino - Fylld pizzaficka med klassiska romerska rätter</li>
+                    <li>Porchetta - Kryddad helstekt gris i bröd</li>
+                    <li>Filetti di baccalà - Friterad torsk</li>
+                </ul>
+                <p>Bästa områden för street food: Testaccio Market, Campo de' Fiori, Trastevere</p>
+            </div>
+            <div class="feature-image">
+                <img src="porchetta.jpg" alt="Romersk gatmat">
+            </div>
+        </div>
+
+        <div class="feature-box">
+            <div class="feature-content">
+                <h2>Kaffe & Fika</h2>
+                <div class="subtitle">Kaffekultur på romerskt vis</div>
+                <p>Guide till romersk kaffekultur:</p>
+                <ul style="color: var(--soft-gray); margin-left: 20px;">
+                    <li>Espresso - Dricks stående vid baren</li>
+                    <li>Cappuccino - Endast till frukost (före 11:00)</li>
+                    <li>Cornetto - Italiensk variant av croissant</li>
+                    <li>Granita di caffè - Kaffe-slush med grädde</li>
+                </ul>
+                <p>Kom ihåg: I Rom kostar kaffe mer om du sitter vid ett bord än om du står vid baren!</p>
+            </div>
+            <div class="feature-image">
+                <img src="caffe.jpg" alt="Italienskt kaffe">
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer --> 
+    <footer>
+        © 2024 Mat och Dryck i Rom. Designad med <a href="#">kärlek</a>.
+    </footer>
+
+    <script>
+        // Scroll animation for feature boxes
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add('visible');
+                    }, 100);
+                }
+            });
+        }, {
+            threshold: 0.15,
+            rootMargin: '50px'
+        });
+
+        // Initialize observers for all feature boxes
+        document.querySelectorAll('.feature-box').forEach(box => {
+            observer.observe(box);
+        });
+
+        // Smoother parallax effect
+        document.addEventListener('mousemove', (e) => {
+            const hero = document.querySelector('.hero');
+            if (hero) {
+                const mouseX = e.clientX / window.innerWidth;
+                const mouseY = e.clientY / window.innerHeight;
+                
+                requestAnimationFrame(() => {
+                    hero.style.transform = `translate(${mouseX * 15}px, ${mouseY * 15}px)`;
+                });
+            }
+        });
+    </script>
+</body>
+</html>

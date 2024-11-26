@@ -1,1 +1,466 @@
-bllbll
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saker att göra i Rom</title>
+    <style>
+        /* General Styling */
+        :root {
+            --charcoal: #1a1a1d;
+            --dark-burgundy: #4a1942;
+            --accent-gold: #c3a343;
+            --soft-gray: #8b8b8f;
+            --off-white: #f2f2f2;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(rgba(26, 26, 29, 0.95), rgba(74, 25, 66, 0.90)),
+                        url('background.jpg') no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+            line-height: 1.6;
+            color: var(--off-white);
+            overflow-x: hidden;
+        }
+
+        /* Navigation Bar */
+        nav {
+            background: rgba(26, 26, 29, 0.98);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            padding: 30px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .nav-scrolled {
+            background: rgba(26, 26, 29, 0.95);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        nav a {
+            color: var(--accent-gold);
+            text-decoration: none;
+            font-size: 20px;
+            margin: 0 35px;
+            position: relative;
+            transition: all 0.3s ease;
+            font-family: 'Playfair Display', serif;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 12px 24px;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-gold);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #ffffff;
+            text-shadow: 0 0 10px rgba(195, 163, 67, 0.5);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 60px;
+            padding: 120px 20px;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 2;
+            max-width: 1400px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        .hero h1 {
+            font-size: 86px;
+            margin-bottom: 40px;
+            background: linear-gradient(135deg, var(--accent-gold), #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(195, 163, 67, 0.2);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease forwards 0.3s;
+        }
+
+        .hero p {
+            font-size: 24px;
+            color: var(--soft-gray);
+            margin-bottom: 30px;
+        }
+
+        .hero img {
+            max-width: 1200px;
+            width: 90%;
+            height: auto;
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            transition: transform 0.5s ease;
+        }
+
+        .hero img:hover {
+            transform: scale(1.02);
+            box-shadow: 0 25px 50px rgba(125, 95, 155, 0.4);
+        }
+
+        /* Features Section */
+        .features {
+            position: relative;
+            padding: 120px 40px;
+            background: var(--charcoal);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .features::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, 
+                rgba(195, 163, 67, 0), 
+                rgba(195, 163, 67, 0.5), 
+                rgba(195, 163, 67, 0)
+            );
+        }
+
+        .feature-box {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            will-change: transform, opacity;
+            padding: 40px;
+            background: rgba(26, 26, 29, 0.7);
+            border: 1px solid rgba(195, 163, 67, 0.2);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .feature-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .feature-box h2 {
+            font-size: 42px;
+            color: var(--accent-gold);
+            margin-bottom: 20px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .feature-box .subtitle {
+            font-size: 20px;
+            color: #ffffff;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .feature-box p {
+            color: var(--soft-gray);
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .feature-image {
+            width: 100%;
+            height: 400px;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .feature-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .feature-image:hover img {
+            transform: scale(1.05);
+        }
+
+        @media (max-width: 1024px) {
+            .feature-box {
+                grid-template-columns: 1fr;
+            }
+            
+            .feature-image {
+                height: 300px;
+            }
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(90deg, rgba(88, 69, 123, 0.95), rgba(125, 95, 155, 0.95));
+            backdrop-filter: blur(8px);
+            color: #f4eeff;
+            text-align: center;
+            padding: 35px 10px;
+            margin-top: 80px;
+        }
+
+        footer a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        footer a::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background: linear-gradient(to right, #f4eeff, #d4c1ec);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        footer a:hover {
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        footer a:hover::after {
+            transform: scaleX(1);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .hero h1 {
+                font-size: 64px;
+            }
+
+            .feature-box {
+                padding: 40px;
+                gap: 40px;
+            }
+
+            .feature-box h2 {
+                font-size: 36px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 48px;
+            }
+
+            .hero p {
+                font-size: 20px;
+            }
+
+            .feature-box {
+                flex-direction: column;
+                text-align: center;
+                padding: 30px;
+            }
+
+            nav a {
+                font-size: 16px;
+                margin: 0 15px;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Custom Cursor */
+        .cursor {
+            width: 30px;
+            height: 30px;
+            border: 3px solid var(--accent-gold);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            mix-blend-mode: difference;
+            transition: transform 0.2s ease;
+            transform: translate(-50%, -50%);
+        }
+
+        /* Hover effect for interactive elements */
+        a:hover ~ .cursor,
+        button:hover ~ .cursor {
+            transform: translate(-50%, -50%) scale(1.5);
+        }
+
+        /* Loading animation */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--charcoal);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            transition: opacity 0.5s ease;
+        }
+
+        .loading-overlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Add this class for the scroll animation */
+        .feature-box.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav>
+        <a href="index.html">Hem</a>
+        <a href="mat.html">Mat och dryck</a>
+        <a href="Sevärdigheter.html">Sevärdheter</a>
+        <a href="Rom.html">Om Rom</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <h1>Saker att göra i Rom</h1>
+        <img src="background.jpg" alt="Colosseum i Rom">
+    </div>
+
+    <!-- Features Section -->
+    <div class="features">
+        <div class="feature-box">
+            <div class="feature-content">
+                <h2>Fantastisk Mat</h2>
+                <div class="subtitle">Smaka på det autentiska italienska köket</div>
+                <p>Upptäck de bästa restaurangerna och lokala specialiteter som Rom har att erbjuda. Från traditionella trattorias till moderna fine dining-upplevelser.</p>
+                <p>Prova handgjord pasta, färsk pizza, och utsökt gelato medan du utforskar stadens kulinariska pärlor. Varje kvarter erbjuder nya smakupplevelser och möjligheter att uppleva äkta romersk matkultur.</p>
+            </div>
+            <div class="feature-image">
+                <img src="pictureFood.jpg" alt="Italiensk mat">
+            </div>
+        </div>
+
+        <div class="feature-box">
+            <div class="feature-content">
+                <h2>Historiska Platser</h2>
+                <div class="subtitle">Vandra genom århundraden av historia</div>
+                <p>Utforska ikoniska sevärdheter som Colosseum, Pantheon och Forum Romanum. Varje sten berättar en historia om det antika Rom.</p>
+                <p>Upptäck dolda skatter och mindre kända monument medan du vandrar genom stadens gator. Roms rika historia kommer till liv genom dess välbevarade arkitektur och arkeologiska platser.</p>
+            </div>
+            <div class="feature-image">
+                <img src="picture1.jpg" alt="Historiska platser i Rom">
+            </div>
+        </div>
+
+        <div class="feature-box">
+            <div class="feature-content">
+                <h2>Kulturupplevelser</h2>
+                <div class="subtitle">Upplev konst, musik och livsstil</div>
+                <p>Njut av konst, musik och arkitektur i världens eviga stad. Besök världsberömda museer och gallerier fyllda med mästerverk.</p>
+                <p>Ta del av den romerska livsstilen genom att uppleva lokala marknader, festivaler och evenemang. Låt dig förföras av stadens levande kulturscen och tidlösa charm.</p>
+            </div>
+            <div class="feature-image">
+                <img src="picture2.jpg" alt="Kulturupplevelser i Rom">
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        © 2024 Saker att göra i Rom. Designad med <a href="#">kärlek</a>.
+    </footer>
+
+    <!-- Add this before closing </body> tag -->
+    <script>
+        // Scroll animation for feature boxes
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add('visible');
+                    }, 100);
+                }
+            });
+        }, {
+            threshold: 0.15,
+            rootMargin: '50px'
+        });
+
+        // Initialize observers for all feature boxes
+        document.querySelectorAll('.feature-box').forEach(box => {
+            observer.observe(box);
+        });
+
+        // Smoother parallax effect
+        document.addEventListener('mousemove', (e) => {
+            const hero = document.querySelector('.hero');
+            if (hero) {
+                const mouseX = e.clientX / window.innerWidth;
+                const mouseY = e.clientY / window.innerHeight;
+                
+                requestAnimationFrame(() => {
+                    hero.style.transform = `translate(${mouseX * 15}px, ${mouseY * 15}px)`;
+                });
+            }
+        });
+    </script>
+</body>
+</html>
